@@ -23,4 +23,14 @@ model User {
   email String
   password String
   role UserRole @default(MEMBER)
+  movies Movie[]
+}
+
+model Movie {
+  id Int @id @default(autoincrement())
+  userId Int
+  name String
+  genre String?
+  releasedAt DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
