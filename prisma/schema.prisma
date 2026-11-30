@@ -4,8 +4,7 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -19,8 +18,8 @@ enum UserRole {
 
 model User {
   id Int @id @default(autoincrement())
-  name String @unique
-  email String
+  name String
+  email String @unique
   password String
   role UserRole @default(MEMBER)
   movies Movie[]
