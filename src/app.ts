@@ -21,6 +21,7 @@ app.get("/", (req: Request, res: Response) => {
     })
 })
 
+
 const server: Server = app.listen(port, () => {
     console.log(`Server is running on port 127.0.0.1:${port}`)
 })

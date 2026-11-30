@@ -1,21 +1,25 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"
 
-const hash_password = async (password: string): Promise<string> => {
+export const hashPassword = async (password: string): Promise<string> => {
     const salt = await bcrypt.genSalt(10)
     const hashed_password = await bcrypt.hash(password, salt)
     return hashed_password
 }
 
-const verify_password = async (password: string, hashed_password: string): Promise<boolean> => {
+export const verifyPassword = async (password: string, hashed_password: string): Promise<boolean> => {
     const compared = await bcrypt.compare(password, hashed_password)
     return compared
 }
 
-const get_access_token = function () {
-    // access token auth logic
-}
+export const get_access_token = (userId: number, role: string): string => {
+    const secret = process.env.JWT_SECRET
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured")
+    }
 
-const get_refresh_token = function () {
-    // refresh token logic
+    return jwt.sign({ role }, secret, {
+        subject: String(userId),
+        expiresIn: "15m"
+    })
 }
