@@ -1,6 +1,8 @@
 import express, {type Express, type Request, type Response} from 'express'
 import authRouter from './routes/authRoute.js'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
+import morgan from 'morgan'
 import { type Server } from 'node:http'
 import { disconnectDb, connectDb } from './config/db.js'
 
@@ -11,6 +13,8 @@ connectDb()
 
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser())
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/auth", authRouter)

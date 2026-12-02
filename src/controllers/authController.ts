@@ -1,6 +1,7 @@
 import { type Request, type Response } from "express"
-import createUserProfile from "../services/authService.js"
+import createUserProfile, { getUserProfile } from "../services/authService.js"
 import { loginUser } from "../services/authService.js"
+import { type AuthRequest } from "../middlewares/authMiddleware.js"
 
 const ACCESS_TOKEN_COOKIE = "accessToken"
 const cookieOptions = {
@@ -48,4 +49,22 @@ export const loginController = async (req: Request, res: Response): Promise<void
 export const logoutController = (_req: Request, res: Response): void => {
     res.clearCookie(ACCESS_TOKEN_COOKIE, cookieOptions)
     res.status(200).json({ success: true, message: "Logged out successfully" })
+}
+
+export const getProfileController = async (req: AuthRequest, res: Response): Promise<void> => {
+    if (!req.user) {
+        res.status(401).json({ success: false, message: "Unauthorized" })
+        return
+    }
+
+    const user = await getUserProfile(req.user.id)
+    if (!user) {
+        res.status(404).json({ success: false, message: "User not found" })
+        return
+    }
+
+    res.status(200).json({
+        success: true,
+        user
+    })
 }
